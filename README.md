@@ -8,8 +8,6 @@
 
 > A trustless, peer-to-peer token exchange platform built on the MultiversX blockchain.
 
-**Short description (e.g. GitHub “About”):** MultiversX devnet escrow DApp — Rust `multiversx-sc` contract plus React/Vite frontend with `@multiversx/sdk-dapp` (xPortal, DeFi Wallet, Web Wallet), offer creation, and ESDT balances.
-
 ![App Screenshot Placeholder](https://via.placeholder.com/1000x500.png?text=DApp+Screenshot+Here)
 
 ## 📖 Project Overview
