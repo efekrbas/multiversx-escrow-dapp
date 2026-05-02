@@ -8,7 +8,7 @@
 
 > A trustless, peer-to-peer token exchange platform built on the MultiversX blockchain.
 
-![App Screenshot Placeholder](https://via.placeholder.com/1000x500.png?text=DApp+Screenshot+Here)
+![Escrow DApp — Connect your wallet screen](docs/connect-wallet.png)
 
 ## 📖 Project Overview
 
