@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>frontend</title>
+  </head>
+  <body>
+    <script>
+      window.global = window;
+      // readable-stream (via crypto deps) reads process.browser / process.version before React runs
+      window.process = Object.assign({}, window.process, {
+        env: window.process?.env || {},
+        browser: true,
+        version: 'v20.0.0',
+      });
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,131 @@
+{
+    "name": "Token Escrow Full Flow",
+    "steps": [
+        {
+            "step": "setState",
+            "accounts": {
+                "address:alice": {
+                    "nonce": "1",
+                    "balance": "0",
+                    "esdt": {
+                        "str:ABC-123456": "1000"
+                    }
+                },
+                "address:bob": {
+                    "nonce": "1",
+                    "balance": "0",
+                    "esdt": {
+                        "str:XYZ-987654": "1000"
+                    }
+                }
+            },
+            "newAddresses": [
+                {
+                    "creatorAddress": "address:alice",
+                    "creatorNonce": "1",
+                    "newAddress": "sc:escrow"
+                }
+            ]
+        },
+        {
+            "step": "scDeploy",
+            "id": "deploy",
+            "tx": {
+                "from": "address:alice",
+                "contractCode": "file:../output/token-escrow.wasm",
+                "arguments": [],
+                "gasLimit": "5000000",
+                "gasPrice": "0"
+            },
+            "expect": {
+                "out": [],
+                "status": "0",
+                "gas": "*",
+                "refund": "*"
+            }
+        },
+        {
+            "step": "scCall",
+            "id": "create_offer",
+            "tx": {
+                "from": "address:alice",
+                "to": "sc:escrow",
+                "esdtValue": [
+                    {
+                        "tokenIdentifier": "str:ABC-123456",
+                        "value": "100"
+                    }
+                ],
+                "function": "createOffer",
+                "arguments": [
+                    "address:bob",
+                    "str:XYZ-987654",
+                    "50"
+                ],
+                "gasLimit": "5000000",
+                "gasPrice": "0"
+            },
+            "expect": {
+                "out": [
+                    "1"
+                ],
+                "status": "0",
+                "gas": "*",
+                "refund": "*"
+            }
+        },
+        {
+            "step": "scCall",
+            "id": "accept_offer",
+            "tx": {
+                "from": "address:bob",
+                "to": "sc:escrow",
+                "esdtValue": [
+                    {
+                        "tokenIdentifier": "str:XYZ-987654",
+                        "value": "50"
+                    }
+                ],
+                "function": "acceptOffer",
+                "arguments": [
+                    "1"
+                ],
+                "gasLimit": "5000000",
+                "gasPrice": "0"
+            },
+            "expect": {
+                "out": [],
+                "status": "0",
+                "gas": "*",
+                "refund": "*"
+            }
+        },
+        {
+            "step": "checkState",
+            "accounts": {
+                "address:alice": {
+                    "nonce": "*",
+                    "balance": "0",
+                    "esdt": {
+                        "str:ABC-123456": "900",
+                        "str:XYZ-987654": "50"
+                    }
+                },
+                "address:bob": {
+                    "nonce": "*",
+                    "balance": "0",
+                    "esdt": {
+                        "str:XYZ-987654": "950",
+                        "str:ABC-123456": "100"
+                    }
+                },
+                "sc:escrow": {
+                    "nonce": "*",
+                    "balance": "0",
+                    "code": "*",
+                    "storage": "*"
+                }
+            }
+        }
+    ]
+}
